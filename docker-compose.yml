@@ -1,0 +1,18 @@
+services:
+  db:
+    image: postgres:16-alpine
+    container_name: withdraw-db
+    restart: unless-stopped
+    env_file:
+      - .env
+    ports:
+      - "${POSTGRES_PORT:-5434}:5432"
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-withdraw_user}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD in .env or .env.local}
+      POSTGRES_DB: ${POSTGRES_DB:-withdraw}
+    volumes:
+      - withdraw_postgres_data:/var/lib/postgresql/data
+
+volumes:
+  withdraw_postgres_data:
